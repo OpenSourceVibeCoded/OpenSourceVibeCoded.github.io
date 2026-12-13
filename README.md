@@ -125,7 +125,8 @@ und `out/` per Actions-Workflow nach `gh-pages` schieben (die Datei
 Der fertige Workflow liegt unter `.github/workflows/deploy-pages.yml`:
 Repo → Settings → Pages → Source „GitHub Actions“, dann unter
 Settings → Secrets and variables → Actions → **Variables** die Werte
-`GITHUB_ORG`, `SITE_NAME`, `CONTACT_EMAIL` (und ggf. `BASE_PATH`, `SITE_URL`) anlegen.
+`ORG`, `SITE_NAME`, `CONTACT_EMAIL` (und ggf. `BASE_PATH`, `SITE_URL`) anlegen.
+(Variablennamen dürfen bei GitHub nicht mit `GITHUB_` beginnen.)
 Er deployt bei jedem Push und zusätzlich täglich per Cron.
 
 > Da bei statischem Export zur Build-Zeit gefetcht wird, läuft der

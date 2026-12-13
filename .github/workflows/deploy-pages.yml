@@ -33,7 +33,7 @@ jobs:
       - run: npm run build:static
         env:
           # Set these under Settings → Secrets and variables → Actions → Variables
-          NEXT_PUBLIC_GITHUB_ORG: ${{ vars.GITHUB_ORG }}
+          NEXT_PUBLIC_GITHUB_ORG: ${{ vars.ORG }}
           NEXT_PUBLIC_SITE_NAME: ${{ vars.SITE_NAME }}
           NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
           # Only for project pages: /<repo>. Leave empty for <org>.github.io
