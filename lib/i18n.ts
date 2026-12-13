@@ -68,6 +68,7 @@ const de = {
     title: "Projekte mit echtem Nutzen",
     desc: "Keine 200-Repo-Wüste. Eine Handvoll Tools, die ein Problem lösen – und ein Satz, der erklärt, warum es sie gibt.",
     cta: "Alle Projekte",
+    empty: "Die ersten öffentlichen Projekte sind in Arbeit – schau bald wieder vorbei.",
   },
   pillars: {
     eyebrow: "Wie wir arbeiten",
@@ -232,6 +233,7 @@ const en: SameShape<typeof de> = {
     title: "Projects with a purpose",
     desc: "Not a wasteland of 200 repos. A handful of tools that solve a problem – plus one sentence explaining why they exist.",
     cta: "All projects",
+    empty: "The first public projects are in the works – check back soon.",
   },
   pillars: {
     eyebrow: "How we work",

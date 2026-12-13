@@ -17,9 +17,14 @@ import type { Lang } from "@/lib/i18n"
 
 export const dynamicParams = false
 
+const EMPTY_PLACEHOLDER = "_"
+
 export async function generateStaticParams() {
   const data = await getOrgData()
-  return langs.flatMap((lang) => data.projects.map((project) => ({ lang, name: project.name })))
+  // Static export refuses an empty list, so an org without projects gets one
+  // placeholder route that simply renders the 404 page.
+  const names = data.projects.length > 0 ? data.projects.map((project) => project.name) : [EMPTY_PLACEHOLDER]
+  return langs.flatMap((lang) => names.map((name) => ({ lang, name })))
 }
 
 export async function generateMetadata({

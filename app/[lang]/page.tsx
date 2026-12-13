@@ -101,11 +101,15 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
             </Link>
           </div>
 
-          <div className="grid-cards">
-            {featured.map((project) => (
-              <ProjectCard key={project.id} project={project} lang={lang} />
-            ))}
-          </div>
+          {featured.length > 0 ? (
+            <div className="grid-cards">
+              {featured.map((project) => (
+                <ProjectCard key={project.id} project={project} lang={lang} />
+              ))}
+            </div>
+          ) : (
+            <div className="empty-state">{t.featured.empty}</div>
+          )}
         </div>
       </section>
 

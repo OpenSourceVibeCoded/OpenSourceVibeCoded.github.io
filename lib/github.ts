@@ -167,8 +167,7 @@ export const getOrgData = cache(async (): Promise<OrgData> => {
       )
       .map(toProject)
 
-    if (visible.length === 0) return demoData("empty")
-
+    // A configured org always shows its real numbers – even when that is zero.
     const projects = withFeatured(visible)
     const contributors = await fetchContributors(siteConfig.org, projects)
 
@@ -181,11 +180,13 @@ export const getOrgData = cache(async (): Promise<OrgData> => {
       fetchedAt: new Date().toISOString(),
     }
   } catch (error) {
-    console.warn(
-      `[github] could not load org "${siteConfig.org}", using demo data instead. ${
-        error instanceof Error ? error.message : String(error)
-      }`,
-    )
+    const message = `[github] could not load org "${siteConfig.org}": ${
+      error instanceof Error ? error.message : String(error)
+    }`
+    // In CI, fail the build so the last good deploy (with real stats) stays online
+    // instead of publishing made-up sample numbers.
+    if (process.env.CI) throw new Error(message)
+    console.warn(`${message} – using demo data for local development.`)
     return demoData("error")
   }
 })
