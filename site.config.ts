@@ -39,6 +39,8 @@ export const siteConfig = {
    * "<org>.github.io" is this website itself.
    */
   excludedRepos: [".github", `${rawOrg}.github.io`] as string[],
+  /** Hidden repos whose contributors still appear on the site (case-insensitive). */
+  contributorRepos: [`${rawOrg}.github.io`] as string[],
   /** Max repos fetched from the API. */
   maxRepos: 100,
 }

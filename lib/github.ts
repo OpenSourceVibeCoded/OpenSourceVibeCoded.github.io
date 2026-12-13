@@ -96,11 +96,11 @@ function withFeatured(projects: Project[]): Project[] {
   return sorted.map((p) => ({ ...p, featured: picks.has(p.name) }))
 }
 
-async function fetchContributors(org: string, projects: Project[]): Promise<Contributor[]> {
+async function fetchContributors(org: string, repoNames: string[]): Promise<Contributor[]> {
   const results = await Promise.allSettled(
-    projects.map((project) =>
+    repoNames.map((name) =>
       gh<GitHubContributor[]>(
-        `/repos/${encodeURIComponent(org)}/${encodeURIComponent(project.name)}/contributors?per_page=100`,
+        `/repos/${encodeURIComponent(org)}/${encodeURIComponent(name)}/contributors?per_page=100`,
       ),
     ),
   )
@@ -109,7 +109,7 @@ async function fetchContributors(org: string, projects: Project[]): Promise<Cont
 
   results.forEach((result, index) => {
     if (result.status !== "fulfilled") return
-    const repoName = projects[index]?.name
+    const repoName = repoNames[index]
     for (const person of result.value) {
       if (!person.login || person.type === "Bot" || person.login.endsWith("[bot]")) continue
       const existing = byLogin.get(person.login)
@@ -169,7 +169,16 @@ export const getOrgData = cache(async (): Promise<OrgData> => {
 
     // A configured org always shows its real numbers – even when that is zero.
     const projects = withFeatured(visible)
-    const contributors = await fetchContributors(siteConfig.org, projects)
+    // People who work on this website count as contributors too,
+    // even though the website repo itself is not listed as a project.
+    const contributorRepos = [
+      ...projects.map((project) => project.name),
+      ...repos
+        .filter((repo) => !repo.fork && !repo.private)
+        .map((repo) => repo.name)
+        .filter((name) => siteConfig.contributorRepos.some((extra) => extra.toLowerCase() === name.toLowerCase())),
+    ]
+    const contributors = await fetchContributors(siteConfig.org, contributorRepos)
 
     return {
       projects,
