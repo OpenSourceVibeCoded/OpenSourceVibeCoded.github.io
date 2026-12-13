@@ -27,6 +27,9 @@ NEXT_PUBLIC_CONTACT_EMAIL=hallo@deine-org.dev
 GITHUB_TOKEN=ghp_...        # optional, aber empfohlen
 ```
 
+- `NEXT_PUBLIC_SITE_URL` (optional) ist die öffentliche Adresse der Seite – für
+  Canonical-Links, hreflang, Open Graph und `sitemap.xml`. Standard:
+  `https://<org>.github.io` (plus Base-Path).
 - `NEXT_PUBLIC_GITHUB_ORG` ist der reine Org-Slug (`vercel`, nicht die ganze URL).
 - `GITHUB_TOKEN` hebt das API-Limit von 60 auf 5.000 Requests/Stunde. Ein
   **read-only** Classic Token ohne Scopes reicht. Der Token bleibt serverseitig.
@@ -71,13 +74,18 @@ Ohne Override wird die GitHub-Beschreibung als Nutzen verwendet.
 
 - `/de` · `/en` – Startseite: Hero, Live-Statistiken, ausgewählte Projekte,
   Arbeitsweise, Contributors, Join-CTA
-- `/de/projects` – alle Repos, Suche + Sprachfilter
+- `/de/projects` – alle Repos, Suche, Sprachfilter und Sortierung
+  (Stars / zuletzt aktualisiert / Name); Filter stehen in der URL und sind teilbar
 - `/de/projects/[name]` – Detailseite mit Nutzen, README (Markdown), Clone-Befehl
-  und den Contributors des Repos
+  und den Contributors des Repos. Relative Bilder und Links im README zeigen
+  automatisch auf GitHub.
 - `/de/contributors` – alle Contributors, aggregiert über alle Repos
 - `/de/about` – Haltung, Werte, Stack, Kontakt
 
 `/` wählt einmalig die Browsersprache und merkt sich die Wahl.
+
+Dazu erzeugt der Build `sitemap.xml` und `robots.txt`; jede Seite hat
+Canonical-URL, hreflang-Alternativen (DE/EN) und Open-Graph-Tags.
 
 ## Daten & Caching
 
@@ -117,7 +125,7 @@ und `out/` per Actions-Workflow nach `gh-pages` schieben (die Datei
 Der fertige Workflow liegt unter `.github/workflows/deploy-pages.yml`:
 Repo → Settings → Pages → Source „GitHub Actions“, dann unter
 Settings → Secrets and variables → Actions → **Variables** die Werte
-`GITHUB_ORG`, `SITE_NAME`, `CONTACT_EMAIL` (und ggf. `BASE_PATH`) anlegen.
+`GITHUB_ORG`, `SITE_NAME`, `CONTACT_EMAIL` (und ggf. `BASE_PATH`, `SITE_URL`) anlegen.
 Er deployt bei jedem Push und zusätzlich täglich per Cron.
 
 > Da bei statischem Export zur Build-Zeit gefetcht wird, läuft der

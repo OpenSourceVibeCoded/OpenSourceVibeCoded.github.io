@@ -40,6 +40,8 @@ export type OrgData = {
   projects: Project[]
   contributors: Contributor[]
   source: "github" | "demo"
+  /** Why demo data is shown: no org configured, org has no public repos yet, or the API failed. */
+  demoReason?: "unconfigured" | "empty" | "error"
   org: string
   name: string
   fetchedAt: string

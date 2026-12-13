@@ -101,7 +101,11 @@ const de = {
     empty: "Kein Projekt gefunden. Andere Suche probieren?",
     count: "Projekte",
     countOne: "Projekt",
+    sortLabel: "Sortieren",
     sortStars: "Beliebteste zuerst",
+    sortUpdated: "Zuletzt aktualisiert",
+    sortName: "Name (A–Z)",
+    reset: "Filter zurücksetzen",
   },
   project: {
     benefitTitle: "Warum es das gibt",
@@ -153,6 +157,10 @@ const de = {
     bannerTitle: "Demo-Daten aktiv",
     banner:
       "Trage deine GitHub-Org in die .env.local ein, um echte Projekte, Stars und Contributors zu sehen.",
+    emptyTitle: "Bald hier",
+    empty: "Die ersten öffentlichen Projekte sind in Arbeit. Bis dahin siehst du Beispielprojekte.",
+    errorTitle: "Offline-Ansicht",
+    error: "GitHub war beim letzten Build nicht erreichbar. Gezeigt werden Beispielprojekte.",
     badge: "Demo",
   },
   notFound: {
@@ -257,7 +265,11 @@ const en: SameShape<typeof de> = {
     empty: "No project found. Try a different search?",
     count: "projects",
     countOne: "project",
+    sortLabel: "Sort",
     sortStars: "Most popular first",
+    sortUpdated: "Recently updated",
+    sortName: "Name (A–Z)",
+    reset: "Reset filters",
   },
   project: {
     benefitTitle: "Why this exists",
@@ -309,6 +321,10 @@ const en: SameShape<typeof de> = {
     bannerTitle: "Demo data active",
     banner:
       "Add your GitHub org to .env.local to see real projects, stars and contributors.",
+    emptyTitle: "Coming soon",
+    empty: "The first public projects are in the works. Until then you are looking at sample projects.",
+    errorTitle: "Offline view",
+    error: "GitHub could not be reached during the last build. Showing sample projects.",
     badge: "Demo",
   },
   notFound: {

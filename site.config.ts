@@ -9,6 +9,17 @@ const rawOrg = (process.env.NEXT_PUBLIC_GITHUB_ORG ?? "")
 
 const isConfigured = rawOrg.length > 0
 
+const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").trim().replace(/\/+$/, "")
+
+/**
+ * Public URL of the deployed site (no trailing slash). Used for canonical
+ * links, hreflang, Open Graph and the sitemap. Defaults to GitHub Pages.
+ */
+const siteUrl = (
+  (process.env.NEXT_PUBLIC_SITE_URL ?? "").trim() ||
+  (isConfigured ? `https://${rawOrg.toLowerCase()}.github.io${basePath}` : `http://localhost:3000${basePath}`)
+).replace(/\/+$/, "")
+
 export const siteConfig = {
   /** GitHub org slug, e.g. "vercel". */
   org: isConfigured ? rawOrg : "vibe-collective",
@@ -16,13 +27,18 @@ export const siteConfig = {
   orgConfigured: isConfigured,
   /** Display name in the header / hero. */
   name: (process.env.NEXT_PUBLIC_SITE_NAME ?? "").trim() || "Vibe Collective",
+  /** Absolute public URL incl. base path, e.g. "https://my-org.github.io". */
+  url: siteUrl,
   /** Used on the about page. */
   email: (process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "").trim() || "hello@example.com",
   get githubUrl() {
     return isConfigured ? `https://github.com/${rawOrg}` : "https://github.com"
   },
-  /** Repos we never show (private stuff, forks, bots…). */
-  excludedRepos: [] as string[],
+  /**
+   * Repos we never show (case-insensitive). ".github" holds the org profile;
+   * "<org>.github.io" is this website itself.
+   */
+  excludedRepos: [".github", `${rawOrg}.github.io`] as string[],
   /** Max repos fetched from the API. */
   maxRepos: 100,
 }

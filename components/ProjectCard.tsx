@@ -5,7 +5,7 @@ import { formatNumber } from "@/lib/format"
 import { languageColor } from "@/lib/langColor"
 import type { Project } from "@/lib/types"
 import { GitHubIcon } from "@/components/GitHubIcon"
-import { ForkIcon, RepoIcon, StarIcon } from "@/components/Icons"
+import { ArrowRight, ForkIcon, RepoIcon, StarIcon } from "@/components/Icons"
 
 export function ProjectCard({ project, lang }: { project: Project; lang: Lang }) {
   const t = dict[lang]
@@ -50,15 +50,24 @@ export function ProjectCard({ project, lang }: { project: Project; lang: Lang })
             <ForkIcon /> {formatNumber(project.forks, lang)}
           </span>
         </div>
-        <a
-          className="icon-link"
-          href={project.url}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={`${project.name} – GitHub`}
-        >
-          <GitHubIcon size={16} />
-        </a>
+        <div className="card-actions">
+          <Link
+            className="text-link"
+            href={`/${lang}/projects/${project.name}`}
+            aria-label={`${project.name} – ${t.actions.details}`}
+          >
+            {t.actions.details} <ArrowRight size={13} />
+          </Link>
+          <a
+            className="icon-link"
+            href={project.url}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`${project.name} – GitHub`}
+          >
+            <GitHubIcon size={16} />
+          </a>
+        </div>
       </div>
     </article>
   )

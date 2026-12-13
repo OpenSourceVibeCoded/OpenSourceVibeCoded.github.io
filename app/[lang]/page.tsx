@@ -5,6 +5,7 @@ import { ContributorCard } from "@/components/ContributorCard"
 import { GitHubIcon } from "@/components/GitHubIcon"
 import { ArrowRight, SparkIcon } from "@/components/Icons"
 import { ProjectCard } from "@/components/ProjectCard"
+import { pageMeta } from "@/lib/seo"
 import { isLang, langs, dict } from "@/lib/i18n"
 import { formatNumber } from "@/lib/format"
 import { getOrgData, getStats } from "@/lib/github"
@@ -22,10 +23,8 @@ export async function generateMetadata({
   const { lang } = await params
   if (!isLang(lang)) return {}
   const t = dict[lang]
-  return {
-    title: `${siteConfig.name} — ${t.meta.title}`,
-    description: t.meta.description,
-  }
+  const title = `${siteConfig.name} — ${t.meta.title}`
+  return { ...pageMeta(lang, "", title, t.meta.description), title: { absolute: title } }
 }
 
 export default async function HomePage({ params }: { params: Promise<{ lang: string }> }) {

@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { ContributorCard } from "@/components/ContributorCard"
 import { GitHubIcon } from "@/components/GitHubIcon"
+import { pageMeta } from "@/lib/seo"
 import { dict, isLang, langs } from "@/lib/i18n"
 import { formatNumber } from "@/lib/format"
 import { getOrgData, getStats } from "@/lib/github"
@@ -19,7 +20,7 @@ export async function generateMetadata({
   const { lang } = await params
   if (!isLang(lang)) return {}
   const t = dict[lang]
-  return { title: t.nav.contributors, description: t.contributorsPage.desc }
+  return pageMeta(lang, "/contributors", t.nav.contributors, t.contributorsPage.desc)
 }
 
 export default async function ContributorsPage({

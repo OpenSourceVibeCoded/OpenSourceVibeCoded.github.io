@@ -28,7 +28,7 @@ export default async function LangLayout({
         <span className="glow glow-c" />
       </div>
 
-      <DemoBanner lang={lang} source={data.source} />
+      <DemoBanner lang={lang} source={data.source} reason={data.demoReason} />
       <Header lang={lang} />
       <main className="site-main">{children}</main>
       <Footer lang={lang} />

@@ -38,6 +38,8 @@ jobs:
           NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
           # Only for project pages: /<repo>. Leave empty for <org>.github.io
           NEXT_PUBLIC_BASE_PATH: ${{ vars.BASE_PATH }}
+          # Optional custom domain, e.g. https://example.org (default: https://<org>.github.io)
+          NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL }}
           # Built-in token: read-only and never exposed to the browser.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

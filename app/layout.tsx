@@ -4,6 +4,7 @@ import "./globals.css"
 import { siteConfig } from "@/site.config"
 
 export const metadata: Metadata = {
+  metadataBase: new URL(`${siteConfig.url}/`),
   title: {
     default: `${siteConfig.name} — Open Source`,
     template: `%s · ${siteConfig.name}`,

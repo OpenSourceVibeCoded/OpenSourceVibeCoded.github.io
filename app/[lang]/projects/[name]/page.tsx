@@ -7,9 +7,11 @@ import { Avatar } from "@/components/Avatar"
 import { CopyButton } from "@/components/CopyButton"
 import { GitHubIcon } from "@/components/GitHubIcon"
 import { ArrowRight, ForkIcon, IssueIcon, StarIcon } from "@/components/Icons"
+import { pageMeta } from "@/lib/seo"
 import { dict, isLang, langs } from "@/lib/i18n"
 import { formatDate, formatNumber } from "@/lib/format"
 import { languageColor } from "@/lib/langColor"
+import { readmeUrlTransform } from "@/lib/readme"
 import { getOrgData, getProject } from "@/lib/github"
 import type { Lang } from "@/lib/i18n"
 
@@ -29,10 +31,12 @@ export async function generateMetadata({
   if (!isLang(lang)) return {}
   const project = await getProject(name)
   if (!project) return { title: dict[lang].project.notFound }
-  return {
-    title: project.name,
-    description: project.benefit[lang] || project.description,
-  }
+  return pageMeta(
+    lang,
+    `/projects/${project.name}`,
+    project.name,
+    project.benefit[lang] || project.description,
+  )
 }
 
 function MetaItem({ label, children }: { label: string; children: React.ReactNode }) {
@@ -149,9 +153,17 @@ export default async function ProjectPage({
                 <div className="prose">
                   <ReactMarkdown
                     remarkPlugins={[remarkGfm]}
+                    urlTransform={readmeUrlTransform(project.url)}
                     components={{
-                      a: ({ node: _node, ...props }) => (
-                        <a {...props} target="_blank" rel="noreferrer" />
+                      a: ({ node: _node, href, ...props }) =>
+                        href?.startsWith("#") ? (
+                          <a href={href} {...props} />
+                        ) : (
+                          <a href={href} {...props} target="_blank" rel="noreferrer" />
+                        ),
+                      img: ({ node: _node, alt, ...props }) => (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img alt={alt ?? ""} loading="lazy" referrerPolicy="no-referrer" {...props} />
                       ),
                     }}
                   >

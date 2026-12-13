@@ -132,8 +132,9 @@ async function fetchContributors(org: string, projects: Project[]): Promise<Cont
   return [...byLogin.values()].sort((a, b) => b.contributions - a.contributions)
 }
 
-function demoData(): OrgData {
+function demoData(demoReason: NonNullable<OrgData["demoReason"]>): OrgData {
   return {
+    demoReason,
     projects: withFeatured(demoProjects),
     contributors: demoContributors,
     source: "demo",
@@ -149,7 +150,7 @@ function demoData(): OrgData {
  * or the GitHub API is unreachable / rate limited.
  */
 export const getOrgData = cache(async (): Promise<OrgData> => {
-  if (!siteConfig.orgConfigured) return demoData()
+  if (!siteConfig.orgConfigured) return demoData("unconfigured")
 
   try {
     const repos = await gh<GitHubRepo[]>(
@@ -161,12 +162,12 @@ export const getOrgData = cache(async (): Promise<OrgData> => {
         (repo) =>
           !repo.fork &&
           !repo.private &&
-          !siteConfig.excludedRepos.includes(repo.name) &&
+          !siteConfig.excludedRepos.some((name) => name.toLowerCase() === repo.name.toLowerCase()) &&
           !projectOverrides[repo.name]?.hidden,
       )
       .map(toProject)
 
-    if (visible.length === 0) return demoData()
+    if (visible.length === 0) return demoData("empty")
 
     const projects = withFeatured(visible)
     const contributors = await fetchContributors(siteConfig.org, projects)
@@ -185,7 +186,7 @@ export const getOrgData = cache(async (): Promise<OrgData> => {
         error instanceof Error ? error.message : String(error)
       }`,
     )
-    return demoData()
+    return demoData("error")
   }
 })
 

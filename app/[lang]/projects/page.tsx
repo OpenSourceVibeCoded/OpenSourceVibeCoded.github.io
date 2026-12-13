@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { RepoBrowser } from "@/components/RepoBrowser"
+import { pageMeta } from "@/lib/seo"
 import { dict, isLang, langs } from "@/lib/i18n"
 import { getOrgData } from "@/lib/github"
 
@@ -16,7 +17,7 @@ export async function generateMetadata({
   const { lang } = await params
   if (!isLang(lang)) return {}
   const t = dict[lang]
-  return { title: t.nav.projects, description: t.projects.desc }
+  return pageMeta(lang, "/projects", t.nav.projects, t.projects.desc)
 }
 
 export default async function ProjectsPage({ params }: { params: Promise<{ lang: string }> }) {

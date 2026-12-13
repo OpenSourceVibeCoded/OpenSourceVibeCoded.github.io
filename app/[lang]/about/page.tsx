@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 import { GitHubIcon } from "@/components/GitHubIcon"
 import { Logo } from "@/components/Logo"
 import { SparkIcon } from "@/components/Icons"
+import { pageMeta } from "@/lib/seo"
 import { dict, isLang, langs } from "@/lib/i18n"
 import { siteConfig } from "@/site.config"
 
@@ -18,7 +19,7 @@ export async function generateMetadata({
   const { lang } = await params
   if (!isLang(lang)) return {}
   const t = dict[lang]
-  return { title: t.nav.about, description: t.about.p1 }
+  return pageMeta(lang, "/about", t.nav.about, t.about.p1)
 }
 
 export default async function AboutPage({ params }: { params: Promise<{ lang: string }> }) {
